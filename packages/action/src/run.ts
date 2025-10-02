@@ -195,6 +195,12 @@ export async function run() {
     (label: any) => label.name === approveLabel,
   );
 
+  core.info(`failOnBreaking: ${failOnBreaking}`);
+  core.info(`hasApprovedBreakingChangeLabel: ${hasApprovedBreakingChangeLabel}`);
+  core.info(`approveLabel: ${approveLabel}`);
+  core.info(`PR labels: ${pullRequest?.labels?.map((l:any)=>l.name).join(', ')}`);
+
+
   // Force Success when failOnBreaking is disabled
   if (
     (failOnBreaking === false || hasApprovedBreakingChangeLabel) &&
